@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105950-5C85-KKSConjecture23TenSixDeterminant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge 1$, define the determinant\n$$\nG_{1,3,6,0}(n)=\\det_{0\\le i,j\\le n-1}\\left(2^{i+3}\\binom{i+4j+6}{4j+1}+\\binom{-i+4j}{4j+1}\\right).\n$$\n\nFor $p\\ge 0$, use $\\binom{x}{p}=\\frac{\\prod_{r=0}^{p-1}(x-r)}{p!}$, with the empty product equal to $1$. This convention applies even when the upper argument $x$ is negative. Let $\\Gamma$ denote the Gamma function.\n\nDoes the following equality hold for every such $n$?\n$$\nG_{1,3,6,0}(n)=\\prod_{i=1}^{n}\\frac{8(2i-1)(2i+1)^2(4i-1)(4i+1)\\,\\Gamma(6i+2)\\,\\Gamma(\\frac{i+2}{4})}{(i+1)(i+2)(i+3)(i+4)\\,\\Gamma(5i+2)\\,\\Gamma(\\frac{5i+6}{4})}.\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23 on the product evaluation of G₁,₃,₆,₀",
+          "value": "The formula gives an explicit product for this fixed member of the four-parameter determinant family. For $n\\ge 2$, the factor indexed by $i=n$ gives the ratio between consecutive sizes."
+        },
+        "zh": {
+          "statement": "对整数 $n\\ge 1$，定义行列式\n$$\nG_{1,3,6,0}(n)=\\det_{0\\le i,j\\le n-1}\\left(2^{i+3}\\binom{i+4j+6}{4j+1}+\\binom{-i+4j}{4j+1}\\right).\n$$\n\n当 $p\\ge 0$ 时，取 $\\binom{x}{p}=\\frac{\\prod_{r=0}^{p-1}(x-r)}{p!}$，空乘积等于 $1$。上标 $x$ 为负数时仍使用此定义。记 $\\Gamma$ 为伽马函数。\n\n对每个这样的 $n$，下列等式是否成立？\n$$\nG_{1,3,6,0}(n)=\\prod_{i=1}^{n}\\frac{8(2i-1)(2i+1)^2(4i-1)(4i+1)\\,\\Gamma(6i+2)\\,\\Gamma(\\frac{i+2}{4})}{(i+1)(i+2)(i+3)(i+4)\\,\\Gamma(5i+2)\\,\\Gamma(\\frac{5i+6}{4})}.\n$$",
+          "title": "Koutschan、Krattenthaler 与 Schlosser 猜想 23 的行列式 G₁,₃,₆,₀ 乘积求值",
+          "value": "该公式给出四参数行列式族中这一固定成员的显式乘积。当 $n\\ge 2$ 时，第 $i=n$ 个因子就是相邻两阶行列式的比值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "Section 10, Conjecture 23, equation (10.6), printed p. 33 (PDF page 33).",
+        "path": "README.md",
+        "prior_credit": "Koutschan, Krattenthaler and Schlosser defined the determinant family and conjectured the displayed evaluation in equation (10.6).",
+        "revision": "0361ab59856b8de132dd42aadac883979991e9fa",
+        "sha256": "503ca8668bb6d2314c63ac8a22a7e112247f4889e721a6c84a2ec5145b471455"
+      },
+      "state": "preparing",
+      "target_digest": "a5452e9fafbfe6b497c298ccffdf979b1fa5e756a90087882bd001b4d15722ad"
+    }
+  }
 }
