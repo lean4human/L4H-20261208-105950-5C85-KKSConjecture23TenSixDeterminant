@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size n=1 is included. Its determinant and product both equal 48. The lower binomial index is always positive and the second upper argument may be negative.",
+      "clause": "determinant",
+      "conclusion": "Matrix.det of these entries is G₁,₃,₆,₀(n) from the four-parameter definition on page 32.",
+      "definitions": "The entries are 2^(i+3) times the binomial with upper argument i+4j+6, plus the binomial with upper argument −i+4j. Both have lower index 4j+1.",
+      "dependencies": "Mathlib provides Matrix.det, Ring.choose and Real.Gamma. Ring.descPochhammer_eq_factorial_smul_choose identifies the generalized binomial with the falling factorial divided by p! over ℝ.",
+      "hypotheses": "The matrix is square and n is positive.",
+      "nonvacuity": "The size n=1 satisfies the hypothesis. Every product index i is at least 1, so the four linear denominator factors and both Gamma denominator arguments are positive.",
+      "quantifiers": "For each admitted size n, the row and column indices vary independently from 0 to n−1.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed equation (10.6) in arXiv:2401.08481v1 on 16 January 2024.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size n=1 is included. Its determinant and product both equal 48. The lower binomial index is always positive and the second upper argument may be negative.",
+      "clause": "generalized-binomial",
+      "conclusion": "The two binomial coefficients in each matrix entry follow the convention of equation (1.2).",
+      "definitions": "Ring.choose x p implements the falling factorial divided by p!, including when x is negative.",
+      "dependencies": "Mathlib provides Matrix.det, Ring.choose and Real.Gamma. Ring.descPochhammer_eq_factorial_smul_choose identifies the generalized binomial with the falling factorial divided by p! over ℝ.",
+      "hypotheses": "Since j ≥ 0, p is positive, so every occurrence uses the nonnegative lower-index branch of equation (1.2).",
+      "nonvacuity": "The size n=1 satisfies the hypothesis. Every product index i is at least 1, so the four linear denominator factors and both Gamma denominator arguments are positive.",
+      "quantifiers": "Each occurrence has lower index p=4j+1 for a column index j in Fin n.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed equation (10.6) in arXiv:2401.08481v1 on 16 January 2024.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size n=1 is included. Its determinant and product both equal 48. The lower binomial index is always positive and the second upper argument may be negative.",
+      "clause": "gamma-product",
+      "conclusion": "The target equates the specialized determinant with that product over every positive size.",
+      "definitions": "The product runs from 1 to n. The numerator is 8(2i−1)(2i+1)²(4i−1)(4i+1) times Γ(6i+2)Γ((i+2)/4). The denominator is (i+1)(i+2)(i+3)(i+4) times Γ(5i+2)Γ((5i+6)/4).",
+      "dependencies": "Mathlib provides Matrix.det, Ring.choose and Real.Gamma. Ring.descPochhammer_eq_factorial_smul_choose identifies the generalized binomial with the falling factorial divided by p! over ℝ.",
+      "hypotheses": "The sole size hypothesis is 1 ≤ n. At each included product index the denominator is strictly positive.",
+      "nonvacuity": "The size n=1 satisfies the hypothesis. Every product index i is at least 1, so the four linear denominator factors and both Gamma denominator arguments are positive.",
+      "quantifiers": "The equality is quantified over every natural number n with 1 ≤ n, encoding exactly the positive integer sizes.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed equation (10.6) in arXiv:2401.08481v1 on 16 January 2024.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc6f51935c747c03027b53176b440238b6a39e1e36a8ee43ecbc16eed0125b98",
+  "repository": "lean4human/L4H-20261208-105950-5C85-KKSConjecture23TenSixDeterminant",
+  "reviewer_operation": "site-review-3Ht8E91ZHGN-njPQL-741pMFeRI-NALY3KmJoNGhQOY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the original page 1 binomial convention, the page 32 determinant definition and the page 33 equation (10.6) against the frozen manuscript, both publication languages and the formal Lean file. The target preserves all positive sizes, the determinant tuple and the entire product including the four Gamma arguments. Section 11 identifies the evaluation as conjectural in the source version. The later Chen, Chern and Yoshida Theorem 5.1 concerns equations (10.8) and (10.9).",
+  "source_digest": "503ca8668bb6d2314c63ac8a22a7e112247f4889e721a6c84a2ec5145b471455",
+  "target_id": "proposition"
+}
