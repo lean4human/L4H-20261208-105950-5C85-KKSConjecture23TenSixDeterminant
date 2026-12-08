@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n\\ge 1$, define the determinant\n$$\nG_{1,3,6,0}(n)=\\det_{0\\le i,j\\le n-1}\\left(2^{i+3}\\binom{i+4j+6}{4j+1}+\\binom{-i+4j}{4j+1}\\right).\n$$",
+      "id": "determinant",
+      "lean_fragment": "noncomputable def kksTenSixDet (n : ℕ) : ℝ :=\n  (Matrix.of fun i j : Fin n =>\n    let p := 4 * j.val + 1\n    let x : ℝ := i.val\n    let y : ℝ := j.val\n    (2 : ℝ) ^ (i.val + 3) * Ring.choose (x + 4 * y + 6) p +\n      Ring.choose (-x + 4 * y) p).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $p\\ge 0$, use $\\binom{x}{p}=\\frac{\\prod_{r=0}^{p-1}(x-r)}{p!}$, with the empty product equal to $1$. This convention applies even when the upper argument $x$ is negative. Let $\\Gamma$ denote the Gamma function.",
+      "id": "generalized-binomial",
+      "lean_fragment": "let p := 4 * j.val + 1\n    let x : ℝ := i.val\n    let y : ℝ := j.val\n    (2 : ℝ) ^ (i.val + 3) * Ring.choose (x + 4 * y + 6) p +\n      Ring.choose (-x + 4 * y) p).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality hold for every such $n$?\n$$\nG_{1,3,6,0}(n)=\\prod_{i=1}^{n}\\frac{8(2i-1)(2i+1)^2(4i-1)(4i+1)\\,\\Gamma(6i+2)\\,\\Gamma(\\frac{i+2}{4})}{(i+1)(i+2)(i+3)(i+4)\\,\\Gamma(5i+2)\\,\\Gamma(\\frac{5i+6}{4})}.\n$$",
+      "id": "gamma-product",
+      "lean_fragment": "noncomputable",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0361ab59856b8de132dd42aadac883979991e9fa",
+  "reading": {
+    "en": {
+      "contribution": "Equation (10.6) specifies the proposed product for the (1,3,6,0) member of the family at every positive integer size.",
+      "credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser proposed equation (10.6) in arXiv:2401.08481v1 on 16 January 2024.",
+      "motivation": "Section 10 seeks closed product evaluations of certain four-parameter binomial determinants with column shift 4j.",
+      "statement": "For an integer $n\\ge 1$, define the determinant\n$$\nG_{1,3,6,0}(n)=\\det_{0\\le i,j\\le n-1}\\left(2^{i+3}\\binom{i+4j+6}{4j+1}+\\binom{-i+4j}{4j+1}\\right).\n$$\n\nFor $p\\ge 0$, use $\\binom{x}{p}=\\frac{\\prod_{r=0}^{p-1}(x-r)}{p!}$, with the empty product equal to $1$. This convention applies even when the upper argument $x$ is negative. Let $\\Gamma$ denote the Gamma function.\n\nDoes the following equality hold for every such $n$?\n$$\nG_{1,3,6,0}(n)=\\prod_{i=1}^{n}\\frac{8(2i-1)(2i+1)^2(4i-1)(4i+1)\\,\\Gamma(6i+2)\\,\\Gamma(\\frac{i+2}{4})}{(i+1)(i+2)(i+3)(i+4)\\,\\Gamma(5i+2)\\,\\Gamma(\\frac{5i+6}{4})}.\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23 on the product evaluation of G₁,₃,₆,₀"
+    },
+    "zh": {
+      "contribution": "式 (10.6) 给出了参数 (1,3,6,0) 对应的行列式在每个正整数阶数下的猜想乘积。",
+      "credit": "Christoph Koutschan、Christian Krattenthaler 和 Michael J. Schlosser 于 2024 年 1 月 16 日在 arXiv:2401.08481v1 提出式 (10.6)。",
+      "motivation": "论文第 10 节研究矩阵元中列下标以 4j 出现的四参数二项式系数行列式，寻找其显式乘积。",
+      "statement": "对整数 $n\\ge 1$，定义行列式\n$$\nG_{1,3,6,0}(n)=\\det_{0\\le i,j\\le n-1}\\left(2^{i+3}\\binom{i+4j+6}{4j+1}+\\binom{-i+4j}{4j+1}\\right).\n$$\n\n当 $p\\ge 0$ 时，取 $\\binom{x}{p}=\\frac{\\prod_{r=0}^{p-1}(x-r)}{p!}$，空乘积等于 $1$。上标 $x$ 为负数时仍使用此定义。记 $\\Gamma$ 为伽马函数。\n\n对每个这样的 $n$，下列等式是否成立？\n$$\nG_{1,3,6,0}(n)=\\prod_{i=1}^{n}\\frac{8(2i-1)(2i+1)^2(4i-1)(4i+1)\\,\\Gamma(6i+2)\\,\\Gamma(\\frac{i+2}{4})}{(i+1)(i+2)(i+3)(i+4)\\,\\Gamma(5i+2)\\,\\Gamma(\\frac{5i+6}{4})}.\n$$",
+      "title": "Koutschan、Krattenthaler 与 Schlosser 猜想 23 的行列式 G₁,₃,₆,₀ 乘积求值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105950-5C85-KKSConjecture23TenSixDeterminant",
+  "review_scope": {
+    "boundary_cases": "The size n=1 is included. Its determinant and product both equal 48. The lower binomial index is always positive and the second upper argument may be negative.",
+    "correspondence": {
+      "conclusion": "The determinant G₁,₃,₆,₀(n) equals the exact product in equation (10.6).",
+      "correspondence": "Fin n enumerates rows and columns from 0 to n−1. Ring.choose uses the falling factorial, including at negative upper indices. Each term of Finset.range n is shifted by one to index the product from 1 to n.",
+      "definitions": "Page 32 defines G and page 1, equation (1.2), defines the generalized binomial. Specializing G fixes the four shifts at (1,3,6,0).",
+      "hypotheses": "The equality is quantified over every natural number n with 1 ≤ n, encoding exactly the positive integer sizes.",
+      "reviewer": "site-review-3Ht8E91ZHGN-njPQL-741pMFeRI-NALY3KmJoNGhQOY",
+      "scope": "The proposition is the full equation (10.6) for the fixed tuple at all positive sizes.",
+      "source_statement": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.6), printed and PDF page 33."
+    },
+    "dependencies": "Mathlib provides Matrix.det, Ring.choose and Real.Gamma. Ring.descPochhammer_eq_factorial_smul_choose identifies the generalized binomial with the falling factorial divided by p! over ℝ.",
+    "domains": "The size is a positive integer and each matrix index is a natural number below n. The generalized binomial coefficients and the Gamma product are evaluated in ℝ.",
+    "nonvacuity": "The size n=1 satisfies the hypothesis. Every product index i is at least 1, so the four linear denominator factors and both Gamma denominator arguments are positive.",
+    "preparer": "site-publication-0361ab59856b8de132dd42aadac883979991e9fa",
+    "reviewer": "site-review-3Ht8E91ZHGN-njPQL-741pMFeRI-NALY3KmJoNGhQOY",
+    "source_sha256": "503ca8668bb6d2314c63ac8a22a7e112247f4889e721a6c84a2ec5145b471455",
+    "target_digest": "a5452e9fafbfe6b497c298ccffdf979b1fa5e756a90087882bd001b4d15722ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Koutschan",
+      "Christian Krattenthaler",
+      "Michael J. Schlosser"
+    ],
+    "locator": "Section 10, Conjecture 23, equation (10.6), printed p. 33 (PDF page 33).",
+    "path": "README.md",
+    "prior_credit": "Koutschan, Krattenthaler and Schlosser defined the determinant family and conjectured the displayed evaluation in equation (10.6).",
+    "revision": "0361ab59856b8de132dd42aadac883979991e9fa",
+    "sha256": "503ca8668bb6d2314c63ac8a22a7e112247f4889e721a6c84a2ec5145b471455"
+  },
+  "source_digest": "503ca8668bb6d2314c63ac8a22a7e112247f4889e721a6c84a2ec5145b471455",
+  "sources": {
+    "README.md": {
+      "sha256": "503ca8668bb6d2314c63ac8a22a7e112247f4889e721a6c84a2ec5145b471455"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.Binomial\n\nopen scoped BigOperators\n\n/-- The determinant G_{1,3,6,0}(n) in Section 10. Its lower binomial index\n    is always 4j + 1, so only the nonnegative branch of (1.2) is used. -/\nnoncomputable def kksTenSixDet (n : ℕ) : ℝ :=\n  (Matrix.of fun i j : Fin n =>\n    let p := 4 * j.val + 1\n    let x : ℝ := i.val\n    let y : ℝ := j.val\n    (2 : ℝ) ^ (i.val + 3) * Ring.choose (x + 4 * y + 6) p +\n      Ring.choose (-x + 4 * y) p).det\n\n/-- The factor indexed by i in the product on the right of (10.6). -/\nnoncomputable def kksTenSixFactor (i : ℝ) : ℝ :=\n  (8 * (2 * i - 1) * (2 * i + 1) ^ 2 * (4 * i - 1) * (4 * i + 1) *\n    Real.Gamma (6 * i + 2) * Real.Gamma ((i + 2) / 4)) /\n  ((i + 1) * (i + 2) * (i + 3) * (i + 4) *\n    Real.Gamma (5 * i + 2) * Real.Gamma ((5 * i + 6) / 4))\n\n/-- Koutschan, Krattenthaler and Schlosser, Conjecture 23, equation (10.6). -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    kksTenSixDet n = ∏ k ∈ Finset.range n, kksTenSixFactor ((k : ℝ) + 1)\n",
+    "state": "preparing",
+    "target_digest": "a5452e9fafbfe6b497c298ccffdf979b1fa5e756a90087882bd001b4d15722ad"
+  },
+  "target_id": "proposition"
+}
